@@ -7,6 +7,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./ObdDiagnostics
+
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v4
@@ -29,4 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: obd-diagnostics-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: ObdDiagnostics/app/build/outputs/apk/debug/app-debug.apk
